@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLP Learning Lab | COCSIT</title>
+
+<style>
+:root {
+  --blue: #003366;
+  --gold: #d4af37;
+  --light: #f3f6fb;
+  --white: #ffffff;
+  --dark: #172338;
+  --green: #16834a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+header {
+  background: linear-gradient(120deg, #003366, #125b91);
+  color: white;
+  padding: 32px 18px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 2.2rem; }
+header p { margin: 8px 0 0; }
+nav {
+  background: #00264d;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+nav a {
+  color: white;
+  padding: 13px 16px;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { background: #145b91; }
+.container { max-width: 1100px; margin: auto; padding: 20px; }
+section {
+  background: white;
+  padding: 24px;
+  margin: 20px 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+h2 { color: var(--blue); margin-top: 0; }
+h3 { color: #145b91; }
+.hero {
+  background: #e6eef8;
+  border-left: 5px solid var(--gold);
+  padding: 18px;
+  border-radius: 8px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 14px;
+}
+.card {
+  background: #f2f6fb;
+  padding: 17px;
+  border-radius: 9px;
+  border-top: 4px solid var(--gold);
+}
+button {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 18px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+button:hover { background: #145b91; }
+input, textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #bdc8d6;
+  border-radius: 6px;
+  margin: 7px 0;
+  font: inherit;
+}
+.output {
+  background: #eef5ff;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { padding: 10px; border: 1px solid #d7dfeb; text-align: left; }
+th { background: #e7eef8; }
+.question {
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+}
+.option { display: block; margin: 7px 0; }
+footer {
+  text-align: center;
+  background: #00264d;
+  color: white;
+  padding: 22px;
+  margin-top: 30px;
+}
+.small { color: #526176; font-size: 0.92rem; }
+.tag {
+  display: inline-block;
+  background: #fff2c9;
+  color: #684c00;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+@media(max-width:600px) {
+  header h1 { font-size: 1.7rem; }
+  nav a { padding: 10px; }
+  section { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span class="tag">Interactive Learning Resource</span>
+  <h1>NLP Learning Lab</h1>
+  <p>Explore Natural Language Processing Through Interactive Activities</p>
+  <p><strong>Department of Artificial Intelligence & Machine Learning</strong></p>
+  <p>COCSIT, Latur | Royal Education Society</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#intro">Introduction</a>
+  <a href="#preprocessing">Preprocessing</a>
+  <a href="#bow">Bag of Words</a>
+  <a href="#tfidf">TF-IDF</a>
+  <a href="#embeddings">Embeddings</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<main class="container">
+
+<section id="home">
+  <div class="hero">
+    <h2>Welcome to the NLP Learning Lab!</h2>
+    <p>Learn how computers understand, process and analyse human language. This lab combines simple explanations, examples and hands-on activities.</p>
+  </div>
+  <h3>Learning Outcomes</h3>
+  <div class="cards">
+    <div class="card"><h3>01. Understand NLP</h3><p>Explain Natural Language Processing and its applications.</p></div>
+    <div class="card"><h3>02. Preprocess Text</h3><p>Understand text cleaning and tokenization.</p></div>
+    <div class="card"><h3>03. Represent Text</h3><p>Apply Bag of Words and TF-IDF concepts.</p></div>
+    <div class="card"><h3>04. Explore Embeddings</h3><p>Understand how words are represented as vectors.</p></div>
+  </div>
+</section>
+
+<section id="intro">
+  <h2>1. Introduction to Natural Language Processing</h2>
+  <p><strong>Natural Language Processing (NLP)</strong> is a branch of Artificial Intelligence that enables computers to process, understand and generate human language.</p>
+  <h3>Real-world applications</h3>
+  <ul>
+    <li>Chatbots and virtual assistants</li>
+    <li>Language translation</li>
+    <li>Sentiment analysis</li>
+    <li>Spam email detection</li>
+    <li>Speech recognition</li>
+    <li>Text summarization</li>
+  </ul>
+  <div class="hero">
+    <strong>Example:</strong> When you type a question into a chatbot, NLP techniques help the system interpret your words and generate a meaningful response.
+  </div>
+</section>
+
+<section id="preprocessing">
+  <h2>2. Text Preprocessing and Tokenization</h2>
+  <p>Text preprocessing converts raw text into a cleaner format that is easier for a computer to analyse.</p>
+  <h3>Common preprocessing steps</h3>
+  <ol>
+    <li>Lowercasing: Convert text into lowercase.</li>
+    <li>Tokenization: Split text into smaller units.</li>
+    <li>Stop-word removal: Remove selected common words when appropriate.</li>
+    <li>Punctuation removal: Remove unnecessary punctuation.</li>
+    <li>Stemming and lemmatization: Reduce words to their root or base form.</li>
+  </ol>
+  <h3>Try the Tokenization Demo</h3>
+  <label for="tokenInput">Enter a sentence:</label>
+  <textarea id="tokenInput" rows="3">Natural Language Processing makes computers understand human language.</textarea>
+  <button onclick="tokenizeText()">Tokenize Text</button>
+  <div id="tokenOutput" class="output" aria-live="polite">Your tokens will appear here.</div>
+</section>
+
+<section id="bow">
+  <h2>3. Bag of Words (BoW)</h2>
+  <p>Bag of Words is a text representation technique. It converts documents into numerical vectors based on word frequencies. Word order is ignored.</p>
+  <div class="hero">
+    <strong>Example documents:</strong><br>
+    Document 1: AI improves education<br>
+    Document 2: AI improves healthcare
+  </div>
+  <button onclick="generateBoW()">Generate Bag of Words</button>
+  <div id="bowOutput" class="output" aria-live="polite">Click the button to generate the word-frequency table.</div>
+  <h3>Limitation</h3>
+  <p>Bag of Words does not capture word order or deeper contextual meaning.</p>
+</section>
+
+<section id="tfidf">
+  <h2>4. TF-IDF (Term Frequency–Inverse Document Frequency)</h2>
+  <p>TF-IDF estimates how important a word is in a document compared with a collection of documents.</p>
+  <p><strong>TF:</strong> Frequency of a term in a document divided by the total number of terms in that document.</p>
+  <p><strong>IDF:</strong> ln(Total number of documents / Number of documents containing the term).</p>
+  <p><strong>TF-IDF = TF × IDF</strong></p>
+  <div class="hero">
+    TF-IDF generally gives higher importance to words that occur frequently in a document but are less common across the document collection.
+  </div>
+  <button onclick="calculateTFIDF()">Calculate TF-IDF</button>
+  <div id="tfidfOutput" class="output" aria-live="polite">Click to calculate the example values.</div>
+</section>
+
+<section id="embeddings">
+  <h2>5. Word Embeddings</h2>
+  <p>Word embeddings represent words as numerical vectors in a multi-dimensional space. They help machine learning models capture relationships and similarities between words.</p>
+  <h3>Popular techniques</h3>
+  <div class="cards">
+    <div class="card">
+      <h3>Word2Vec</h3>
+      <p>Learns word vectors using surrounding words. Common approaches include CBOW and Skip-gram.</p>
+    </div>
+    <div class="card">
+      <h3>GloVe</h3>
+      <p>Learns word representations using global word co-occurrence statistics.</p>
+    </div>
+    <div class="card">
+      <h3>FastText</h3>
+      <p>Uses character n-grams to help represent words, including rare and unseen words.</p>
+    </div>
+  </div>
+  <h3>Conceptual example</h3>
+  <p>In a well-trained embedding space, words with related meanings may have vectors that are close to each other.</p>
+  <div class="hero">
+    <strong>Remember:</strong> Word embeddings capture more semantic information than simple word-count representations, although their quality depends on the training data and model.
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>6. Test Your Knowledge – NLP Quiz</h2>
+  <p>Choose one correct answer for each question. Submit your answers to see your score.</p>
+  <form id="quizForm">
+    <div id="quizQuestions"></div>
+    <button type="submit">Submit Quiz</button>
+    <button type="button" onclick="resetQuiz()">Reset Quiz</button>
+  </form>
+  <div id="quizResult" class="output" aria-live="polite">Your quiz result will appear here.</div>
+</section>
+
+<section>
+  <h2>Quick Revision</h2>
+  <ul>
+    <li>NLP enables computers to work with human language.</li>
+    <li>Tokenization divides text into smaller units.</li>
+    <li>Preprocessing prepares raw text for analysis.</li>
+    <li>Bag of Words represents text using word frequencies.</li>
+    <li>TF-IDF estimates the importance of words in documents.</li>
+    <li>Word embeddings represent words as numerical vectors.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <strong>NLP Learning Lab</strong>
+  <p>Department of Artificial Intelligence & Machine Learning</p>
+  <p>COCSIT, Latur | Royal Education Society</p>
+  <p class="small">Educational resource created with AI assistance.</p>
+</footer>
+
+<script>
+function tokenizeText() {
+  const text = document.getElementById("tokenInput").value.trim();
+  const output = document.getElementById("tokenOutput");
+  if (!text) {
+    output.textContent = "Please enter some text first.";
+    return;
+  }
+  const tokens = text.match(/[\p{L}\p{N}]+/gu) || [];
+  output.innerHTML = "<strong>Tokens (" + tokens.length + "):</strong><br>" +
+    tokens.map((word, i) => (i + 1) + ". " + escapeHTML(word)).join("<br>");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function generateBoW() {
+  const docs = [
+    "AI improves education",
+    "AI improves healthcare"
+  ];
+  const words = [...new Set(docs.join(" ").toLowerCase().split(/\s+/))].sort();
+  let html = "<table><tr><th>Document</th>";
+  words.forEach(word => html += "<th>" + word + "</th>");
+  html += "</tr>";
+  docs.forEach((doc, i) => {
+    const tokens = doc.toLowerCase().split(/\s+/);
+    html += "<tr><td>Document " + (i + 1) + "</td>";
+    words.forEach(word => {
+      html += "<td>" + tokens.filter(token => token === word).length + "</td>";
+    });
+    html += "</tr>";
+  });
+  html += "</table><p><strong>Vocabulary:</strong> " + words.join(", ") + "</p>";
+  document.getElementById("bowOutput").innerHTML = html;
+}
+
+function calculateTFIDF() {
+  const docs = [
+    "ai improves education",
+    "ai improves healthcare",
+    "education uses technology"
+  ];
+  const vocabulary = [...new Set(docs.join(" ").split(/\s+/))].sort();
+  let html = "<p>Using TF-IDF = TF × IDF, with TF = term count / document length and IDF = ln(N / DF).</p>";
+  html += "<table><tr><th>Word</th><th>Document Frequency</th><th>IDF</th><th>TF-IDF in Document 1</th></tr>";
+  vocabulary.forEach(word => {
+    const df = docs.filter(doc => doc.split(/\s+/).includes(word)).length;
+    const idf = Math.log(docs.length / df);
+    const count = docs[0].split(/\s+/).filter(token => token === word).length;
+    const tf = count / docs[0].split(/\s+/).length;
+    html += "<tr><td>" + word + "</td><td>" + df + "</td><td>" +
+      idf.toFixed(3) + "</td><td>" + (tf * idf).toFixed(3) + "</td></tr>";
+  });
+  html += "</table><p class='small'>Values are rounded to three decimal places. Words appearing in every document have IDF = 0.</p>";
+  document.getElementById("tfidfOutput").innerHTML = html;
+}
+
+const questions = [
+  {
+    q: "What does NLP stand for?",
+    options: ["Natural Language Processing", "New Learning Program", "Network Language Protocol", "Natural Logic Programming"],
+    answer: 0
+  },
+  {
+    q: "Which field is NLP a part of?",
+    options: ["Database only", "Artificial Intelligence", "Computer hardware", "Operating systems"],
+    answer: 1
+  },
+  {
+    q: "What is tokenization?",
+    options: ["Encrypting text", "Splitting text into smaller units", "Deleting a document", "Translating images"],
+    answer: 1
+  },
+  {
+    q: "Which is an example of an NLP application?",
+    options: ["Chatbot", "Monitor", "Keyboard", "Printer"],
+    answer: 0
+  },
+  {
+    q: "What does Bag of Words mainly represent?",
+    options: ["Word frequencies", "Sentence images", "Audio signals", "Grammar rules only"],
+    answer: 0
+  },
+  {
+    q: "What is the full form of TF-IDF?",
+    options: ["Text Format and Input Data File", "Term Frequency–Inverse Document Frequency", "Token Frequency–Internal Data Function", "Text File–Index Data Format"],
+    answer: 1
+  },
+  {
+    q: "Which technique represents words as numerical vectors?",
+    options: ["Word embeddings", "Sorting", "File compression", "HTML"],
+    answer: 0
+  },
+  {
+    q: "Which is a popular word embedding method?",
+    options: ["Word2Vec", "SQL", "CSS", "TCP"],
+    answer: 0
+  },
+  {
+    q: "What is the purpose of stop-word removal?",
+    options: ["Remove selected common words", "Add images", "Translate sentences", "Increase punctuation"],
+    answer: 0
+  },
+  {
+    q: "Which method uses global word co-occurrence statistics?",
+    options: ["GloVe", "HTML", "Excel", "FTP"],
+    answer: 0
+  }
+];
+
+function loadQuiz() {
+  const container = document.getElementById("quizQuestions");
+  container.innerHTML = "";
+  questions.forEach((question, index) => {
+    const div = document.createElement("div");
+    div.className = "question";
+    const title = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = (index + 1) + ". " + question.q;
+    title.appendChild(strong);
+    div.appendChild(title);
+
+    question.options.forEach((option, optionIndex) => {
+      const label = document.createElement("label");
+      label.className = "option";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "q" + index;
+      radio.value = optionIndex;
+      radio.required = true;
+      radio.style.width = "auto";
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(" " + option));
+      div.appendChild(label);
+    });
+    container.appendChild(div);
+  });
+}
+
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  let score = 0;
+  let details = "";
+  questions.forEach((question, index) => {
+    const selected = document.querySelector('input[name="q' + index + '"]:checked');
+    if (selected && Number(selected.value) === question.answer) {
+      score++;
+      details += "<p>Question " + (index + 1) + ": Correct</p>";
+    } else {
+      details += "<p>Question " + (index + 1) + ": Correct answer – " +
+        escapeHTML(question.options[question.answer]) + "</p>";
+    }
+  });
+  document.getElementById("quizResult").innerHTML =
+    "<h3>Your Score: " + score + " / " + questions.length + "</h3>" + details;
+});
+
+function resetQuiz() {
+  document.getElementById("quizForm").reset();
+  document.getElementById("quizResult").textContent = "Your quiz result will appear here.";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>
